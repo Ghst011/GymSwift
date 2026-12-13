@@ -1,24 +1,65 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="13122.16" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
-    <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="13104.12"/>
-        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
-        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
-    </dependencies>
-    <scenes>
-        <!--View Controller-->
-        <scene sceneID="tne-QT-ifu">
-            <objects>
-                <viewController id="BYZ-38-t0r" customClass="ViewController" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" xcode11CocoaTouchSystemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
-                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
-                    </view>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
-            </objects>
-        </scene>
-    </scenes>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="cB5-Y3-SDZ">
+  <device id="retina6_12" orientation="portrait" appearance="light"/>
+  <dependencies>
+    <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+    <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+    <capability name="System colors in document resources" minToolsVersion="11.0"/>
+    <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+  </dependencies>
+  <scenes>
+    <scene sceneID="QEK-O2-yJX">
+      <objects>
+        <tabBarController storyboardIdentifier="MainTabBar" id="cB5-Y3-SDZ" customClass="MainTabBarController" sceneMemberID="viewController" customModule="ProyectoFinalGym" customModuleProvider="target">
+          <tabBar key="tabBar" contentMode="scaleToFill" id="A5z-lU-DAo">
+            <rect key="frame" x="0" y="0" width="393" height="49"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <color key="backgroundColor" white="0" alpha="0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+          </tabBar>
+          <connections>
+            <segue destination="JaF-Bn-wcH" kind="relationship" relationship="viewControllers" id="BOh-i9-Ms3"/>
+            <segue destination="gkn-iZ-IuU" kind="relationship" relationship="viewControllers" id="1fH-za-W3S"/>
+            <segue destination="m2V-j7-WaI" kind="relationship" relationship="viewControllers" id="xIS-pO-n7W"/>
+          </connections>
+        </tabBarController>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="lPM-bi-2KP" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+      </objects>
+      <point key="canvasLocation" x="0" y="0"/>
+    </scene>
+    <scene sceneID="d33-jd-8YO">
+      <objects>
+        <viewControllerPlaceholder storyboardName="Socios" id="JaF-Bn-wcH" sceneMemberID="viewController"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="PK8-cF-tWH" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+      </objects>
+      <point key="canvasLocation" x="800" y="-300"/>
+    </scene>
+    <scene sceneID="0aG-q5-8fF">
+      <objects>
+        <viewControllerPlaceholder storyboardName="Planes" id="gkn-iZ-IuU" sceneMemberID="viewController"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="r1O-Jd-csW" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+      </objects>
+      <point key="canvasLocation" x="800" y="0"/>
+    </scene>
+    <scene sceneID="86T-pc-zpN">
+      <objects>
+        <viewControllerPlaceholder storyboardName="Pagos" id="m2V-j7-WaI" sceneMemberID="viewController"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="VWe-JD-X6z" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+      </objects>
+      <point key="canvasLocation" x="800" y="300"/>
+    </scene>
+  </scenes>
+  <resources>
+    <systemColor name="secondaryLabelColor">
+      <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+    </systemColor>
+    <systemColor name="secondarySystemBackgroundColor">
+      <color red="0.94901960780000005" green="0.94901960780000005" blue="0.96862745100000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    </systemColor>
+    <systemColor name="systemBackgroundColor">
+      <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+    </systemColor>
+    <systemColor name="systemRedColor">
+      <color red="1" green="0.23137254900000001" blue="0.18823529410000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+    </systemColor>
+  </resources>
 </document>

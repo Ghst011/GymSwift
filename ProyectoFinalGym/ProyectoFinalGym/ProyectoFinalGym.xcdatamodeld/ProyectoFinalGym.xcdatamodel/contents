@@ -1,4 +1,43 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="1" systemVersion="11A491" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="false" userDefinedModelVersionIdentifier="">
-    <elements/>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="23788" systemVersion="24F74" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithSwiftData="NO" userDefinedModelVersionIdentifier="">
+    <entity name="Administrador" representedClassName="Administrador" syncable="YES" codeGenerationType="none">
+        <attribute name="passwordHash" attributeType="String" defaultValueString=""/>
+        <attribute name="salt" attributeType="String" defaultValueString=""/>
+        <attribute name="usuario" attributeType="String" defaultValueString=""/>
+    </entity>
+    <entity name="Pago" representedClassName="Pago" syncable="YES" codeGenerationType="none">
+        <attribute name="fecha" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="metodo" attributeType="String" defaultValueString="Efectivo"/>
+        <attribute name="monto" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="numeroOperacion" attributeType="String" defaultValueString=""/>
+        <relationship name="suscripcion" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Suscripcion" inverseName="pagos" inverseEntity="Suscripcion"/>
+    </entity>
+    <entity name="Plan" representedClassName="Plan" syncable="YES" codeGenerationType="none">
+        <attribute name="duracionDias" attributeType="Integer 32" defaultValueString="30" usesScalarValueType="YES"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="nombre" attributeType="String" defaultValueString=""/>
+        <attribute name="precio" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <relationship name="suscripciones" optional="YES" toMany="YES" deletionRule="Deny" destinationEntity="Suscripcion" inverseName="plan" inverseEntity="Suscripcion"/>
+    </entity>
+    <entity name="Socio" representedClassName="Socio" syncable="YES" codeGenerationType="none">
+        <attribute name="activo" attributeType="Boolean" defaultValueString="YES" usesScalarValueType="YES"/>
+        <attribute name="apellidos" attributeType="String" defaultValueString=""/>
+        <attribute name="dni" attributeType="String" defaultValueString=""/>
+        <attribute name="email" attributeType="String" defaultValueString=""/>
+        <attribute name="fechaRegistro" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="nombres" attributeType="String" defaultValueString=""/>
+        <attribute name="telefono" attributeType="String" defaultValueString=""/>
+        <relationship name="suscripciones" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Suscripcion" inverseName="socio" inverseEntity="Suscripcion"/>
+    </entity>
+    <entity name="Suscripcion" representedClassName="Suscripcion" syncable="YES" codeGenerationType="none">
+        <attribute name="fechaInicio" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="fechaVencimiento" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="precio" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <relationship name="pagos" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Pago" inverseName="suscripcion" inverseEntity="Pago"/>
+        <relationship name="plan" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Plan" inverseName="suscripciones" inverseEntity="Plan"/>
+        <relationship name="socio" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Socio" inverseName="suscripciones" inverseEntity="Socio"/>
+    </entity>
 </model>
