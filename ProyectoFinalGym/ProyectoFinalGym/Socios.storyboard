@@ -1,189 +1,357 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="6kq-wd-dm8">
-  <device id="retina6_12" orientation="portrait" appearance="light"/>
-  <dependencies>
-    <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
-    <capability name="Safe area layout guides" minToolsVersion="9.0"/>
-    <capability name="System colors in document resources" minToolsVersion="11.0"/>
-    <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
-  </dependencies>
-  <scenes>
-    <scene sceneID="tWY-35-cJH">
-      <objects>
-        <navigationController storyboardIdentifier="SociosNav" id="6kq-wd-dm8" sceneMemberID="viewController">
-          <navigationBar key="navigationBar" contentMode="scaleToFill" id="QGk-dT-DAo">
-            <rect key="frame" x="0" y="118" width="393" height="54"/>
-            <autoresizingMask key="autoresizingMask"/>
-          </navigationBar>
-          <connections>
-            <segue destination="kA9-hE-vM5" kind="relationship" relationship="rootViewController" id="tAz-7b-agL"/>
-          </connections>
-        </navigationController>
-        <placeholder placeholderIdentifier="IBFirstResponder" id="rL5-sP-oAw" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-      </objects>
-      <point key="canvasLocation" x="-359" y="68"/>
-    </scene>
-    <scene sceneID="Zxk-2U-AIn">
-      <objects>
-        <tableViewController storyboardIdentifier="SociosListaVC" title="Socios" id="kA9-hE-vM5" customClass="SociosListaVC" sceneMemberID="viewController" customModule="ProyectoFinalGym" customModuleProvider="target">
-          <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="Czv-cm-cCY">
-            <rect key="frame" x="0" y="0" width="393" height="852"/>
-            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-            <searchBar key="tableHeaderView" contentMode="redraw" placeholder="Buscar por nombre o DNI" id="VwA-UU-xT5">
-              <rect key="frame" x="0" y="0" width="393" height="56"/>
-              <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
-              <textInputTraits key="textInputTraits"/>
-              <connections>
-                <outlet property="delegate" destination="kA9-hE-vM5" id="CzN-cK-EoW"/>
-              </connections>
-            </searchBar>
-            <prototypes>
-              <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="SocioCell" textLabel="5Ze-5s-kKz" detailTextLabel="0yM-js-0pU" style="IBUITableViewCellStyleSubtitle" id="DdS-2q-PuZ">
-                <rect key="frame" x="0" y="50" width="393" height="51"/>
-                <autoresizingMask key="autoresizingMask"/>
-                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="DdS-2q-PuZ" id="JM3-kb-fJ6">
-                  <rect key="frame" x="0" y="0" width="362" height="51"/>
-                  <autoresizingMask key="autoresizingMask"/>
-                  <subviews>
-                    <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Juan Pérez Rojas" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="5Ze-5s-kKz">
-                      <rect key="frame" x="20" y="8" width="150" height="20"/>
-                      <autoresizingMask key="autoresizingMask"/>
-                      <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                      <nil key="textColor"/>
-                      <nil key="highlightedColor"/>
-                    </label>
-                    <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="DNI: 74851236" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="0yM-js-0pU">
-                      <rect key="frame" x="20" y="28" width="150" height="15"/>
-                      <autoresizingMask key="autoresizingMask"/>
-                      <fontDescription key="fontDescription" type="system" pointSize="12"/>
-                      <nil key="textColor"/>
-                      <nil key="highlightedColor"/>
-                    </label>
-                  </subviews>
-                </tableViewCellContentView>
-                <connections>
-                  <segue destination="cUb-yN-4NX" kind="show" identifier="showSocioForm" id="JO6-ys-rrq"/>
-                </connections>
-              </tableViewCell>
-            </prototypes>
-            <connections>
-              <outlet property="dataSource" destination="kA9-hE-vM5" id="nuE-ey-MLI"/>
-              <outlet property="delegate" destination="kA9-hE-vM5" id="DIn-xO-VUA"/>
-            </connections>
-          </tableView>
-          <navigationItem key="navigationItem" title="Socios" id="kEk-7H-QkH">
-            <barButtonItem key="leftBarButtonItem" title="Check-in" id="Kw0-WE-iJg">
-              <connections>
-                <action selector="checkInTapped:" destination="kA9-hE-vM5" id="hc2-rU-2CT"/>
-              </connections>
-            </barButtonItem>
-            <barButtonItem key="rightBarButtonItem" systemItem="add" id="pfb-np-lOR">
-              <connections>
-                <segue destination="cUb-yN-4NX" kind="show" identifier="showSocioForm" id="urk-fL-u5c"/>
-              </connections>
-            </barButtonItem>
-          </navigationItem>
-        </tableViewController>
-        <placeholder placeholderIdentifier="IBFirstResponder" id="vms-BE-Djt" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-      </objects>
-      <point key="canvasLocation" x="546" y="68"/>
-    </scene>
-    <scene sceneID="tbJ-ml-P5n">
-      <objects>
-        <viewController storyboardIdentifier="SocioFormVC" title="Socio" id="cUb-yN-4NX" customClass="SocioFormVC" sceneMemberID="viewController" customModule="ProyectoFinalGym" customModuleProvider="target">
-          <view key="view" contentMode="scaleToFill" id="Jlx-NT-Rte">
-            <rect key="frame" x="0" y="0" width="393" height="852"/>
-            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-            <subviews>
-              <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="luT-L4-69i">
-                <rect key="frame" x="0" y="0" width="353" height="200"/>
-                <subviews>
-                  <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Nombres" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="4qs-f4-82P">
-                    <rect key="frame" x="0" y="0" width="200" height="34"/>
-                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                    <textInputTraits key="textInputTraits" autocapitalizationType="words"/>
-                  </textField>
-                  <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Apellidos" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="K0B-SM-y4W">
-                    <rect key="frame" x="0" y="0" width="200" height="34"/>
-                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                    <textInputTraits key="textInputTraits" autocapitalizationType="words"/>
-                  </textField>
-                  <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="DNI" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="9SN-9d-9qQ">
-                    <rect key="frame" x="0" y="0" width="200" height="34"/>
-                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                    <textInputTraits key="textInputTraits" keyboardType="numberPad"/>
-                  </textField>
-                  <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Teléfono" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="AaG-dh-a07">
-                    <rect key="frame" x="0" y="0" width="200" height="34"/>
-                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                    <textInputTraits key="textInputTraits" keyboardType="phonePad"/>
-                  </textField>
-                  <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Email" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="igd-wv-liu">
-                    <rect key="frame" x="0" y="0" width="200" height="34"/>
-                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                    <textInputTraits key="textInputTraits" autocorrectionType="no" autocapitalizationType="none" keyboardType="emailAddress"/>
-                  </textField>
-                  <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="BDJ-yE-zH4">
-                    <rect key="frame" x="0" y="0" width="353" height="200"/>
-                    <subviews>
-                      <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Socio activo" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LtM-SD-C4d">
-                        <rect key="frame" x="0" y="0" width="200" height="21"/>
-                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                        <nil key="textColor"/>
-                        <nil key="highlightedColor"/>
-                      </label>
-                      <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="5JN-vw-IZH">
-                        <rect key="frame" x="0" y="0" width="51" height="31"/>
-                      </switch>
-                    </subviews>
-                  </stackView>
-                  <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zOi-0W-CXs">
-                    <rect key="frame" x="0" y="0" width="200" height="34"/>
-                    <state key="normal" title="Button"/>
-                    <buttonConfiguration key="configuration" style="filled" title="Guardar"/>
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Navigation Controller-->
+        <scene sceneID="tWY-35-cJH">
+            <objects>
+                <navigationController storyboardIdentifier="SociosNav" id="6kq-wd-dm8" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="QGk-dT-DAo">
+                        <rect key="frame" x="0.0" y="118" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
                     <connections>
-                      <action selector="guardarTapped:" destination="cUb-yN-4NX" eventType="touchUpInside" id="RYv-pe-BNs"/>
+                        <segue destination="kA9-hE-vM5" kind="relationship" relationship="rootViewController" id="tAz-7b-agL"/>
                     </connections>
-                  </button>
-                </subviews>
-              </stackView>
-            </subviews>
-            <viewLayoutGuide key="safeArea" id="wzd-tA-vAw"/>
-            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-            <constraints>
-              <constraint firstItem="luT-L4-69i" firstAttribute="leading" secondItem="wzd-tA-vAw" secondAttribute="leading" constant="20" id="vUc-JD-Yo4"/>
-              <constraint firstItem="wzd-tA-vAw" firstAttribute="trailing" secondItem="luT-L4-69i" secondAttribute="trailing" constant="20" id="9vK-kB-4gG"/>
-              <constraint firstItem="luT-L4-69i" firstAttribute="top" secondItem="wzd-tA-vAw" secondAttribute="top" constant="20" id="7Ai-fA-coJ"/>
-            </constraints>
-          </view>
-          <navigationItem key="navigationItem" title="Socio" id="pS0-E1-283"/>
-          <connections>
-            <outlet property="nombresField" destination="4qs-f4-82P" id="8Ts-Yr-jAq"/>
-            <outlet property="apellidosField" destination="K0B-SM-y4W" id="cwN-Fa-Nss"/>
-            <outlet property="dniField" destination="9SN-9d-9qQ" id="PWT-ks-ox9"/>
-            <outlet property="telefonoField" destination="AaG-dh-a07" id="NxM-HV-VVk"/>
-            <outlet property="emailField" destination="igd-wv-liu" id="KbX-1R-dpT"/>
-            <outlet property="activoSwitch" destination="5JN-vw-IZH" id="M4J-Mm-jcI"/>
-          </connections>
-        </viewController>
-        <placeholder placeholderIdentifier="IBFirstResponder" id="DGk-Mw-Tf3" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-      </objects>
-      <point key="canvasLocation" x="1365" y="67"/>
-    </scene>
-  </scenes>
-  <resources>
-    <systemColor name="secondaryLabelColor">
-      <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
-    </systemColor>
-    <systemColor name="secondarySystemBackgroundColor">
-      <color red="0.94901960780000005" green="0.94901960780000005" blue="0.96862745100000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-    </systemColor>
-    <systemColor name="systemBackgroundColor">
-      <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-    </systemColor>
-    <systemColor name="systemRedColor">
-      <color red="1" green="0.23137254900000001" blue="0.18823529410000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-    </systemColor>
-  </resources>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="rL5-sP-oAw" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-359" y="68"/>
+        </scene>
+        <!--Socios-->
+        <scene sceneID="Zxk-2U-AIn">
+            <objects>
+                <tableViewController storyboardIdentifier="SociosListaVC" title="Socios" id="kA9-hE-vM5" customClass="SociosListaVC" customModule="ProyectoFinalGym" customModuleProvider="target" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="Czv-cm-cCY">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <searchBar key="tableHeaderView" contentMode="redraw" text="" placeholder="Buscar por nombre o DNI" id="VwA-UU-xT5">
+                            <rect key="frame" x="0.0" y="0.0" width="393" height="56"/>
+                            <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
+                            <textInputTraits key="textInputTraits"/>
+                            <connections>
+                                <outlet property="delegate" destination="kA9-hE-vM5" id="CzN-cK-EoW"/>
+                            </connections>
+                        </searchBar>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="SocioCell" textLabel="5Ze-5s-kKz" detailTextLabel="0yM-js-0pU" style="IBUITableViewCellStyleSubtitle" id="DdS-2q-PuZ">
+                                <rect key="frame" x="0.0" y="106" width="393" height="55"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="DdS-2q-PuZ" id="JM3-kb-fJ6">
+                                    <rect key="frame" x="0.0" y="0.0" width="362.66666666666669" height="55"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Juan Pérez Rojas" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="5Ze-5s-kKz">
+                                            <rect key="frame" x="20" y="9.9999999999999982" width="130" height="20.333333333333332"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="DNI: 74851236" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="0yM-js-0pU">
+                                            <rect key="frame" x="20" y="31.333333333333332" width="85" height="14.333333333333334"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
+                                </tableViewCellContentView>
+                                <connections>
+                                    <segue destination="dD6-Rc-qGb" kind="show" identifier="showSocioDetalle" id="Ku7-pK-dur"/>
+                                </connections>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="kA9-hE-vM5" id="nuE-ey-MLI"/>
+                            <outlet property="delegate" destination="kA9-hE-vM5" id="DIn-xO-VUA"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" title="Socios" id="kEk-7H-QkH">
+                        <barButtonItem key="leftBarButtonItem" title="Check-in" id="Kw0-WE-iJg">
+                            <connections>
+                                <action selector="checkInTapped:" destination="kA9-hE-vM5" id="hc2-rU-2CT"/>
+                            </connections>
+                        </barButtonItem>
+                        <barButtonItem key="rightBarButtonItem" systemItem="add" id="pfb-np-lOR">
+                            <connections>
+                                <segue destination="cUb-yN-4NX" kind="show" identifier="showSocioForm" id="urk-fL-u5c"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <segue destination="Cq9-SY-CiI" kind="show" identifier="showCheckIn" id="d6J-0A-NvJ"/>
+                    </connections>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="vms-BE-Djt" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="546" y="68"/>
+        </scene>
+        <!--Socio-->
+        <scene sceneID="tbJ-ml-P5n">
+            <objects>
+                <viewController storyboardIdentifier="SocioFormVC" title="Socio" id="cUb-yN-4NX" customClass="SocioFormVC" customModule="ProyectoFinalGym" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Jlx-NT-Rte">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="luT-L4-69i">
+                                <rect key="frame" x="20" y="191.99999999999997" width="353" height="304.33333333333326"/>
+                                <subviews>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Nombres" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="4qs-f4-82P">
+                                        <rect key="frame" x="0.0" y="0.0" width="353" height="34"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <textInputTraits key="textInputTraits" autocapitalizationType="words"/>
+                                    </textField>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Apellidos" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="K0B-SM-y4W">
+                                        <rect key="frame" x="0.0" y="46" width="353" height="34"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <textInputTraits key="textInputTraits" autocapitalizationType="words"/>
+                                    </textField>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="DNI" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="9SN-9d-9qQ">
+                                        <rect key="frame" x="0.0" y="92" width="353" height="34"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <textInputTraits key="textInputTraits" keyboardType="numberPad"/>
+                                    </textField>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Teléfono" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="AaG-dh-a07">
+                                        <rect key="frame" x="0.0" y="138" width="353" height="34"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <textInputTraits key="textInputTraits" keyboardType="phonePad"/>
+                                    </textField>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Email" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="igd-wv-liu">
+                                        <rect key="frame" x="0.0" y="184" width="353" height="34"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <textInputTraits key="textInputTraits" autocorrectionType="no" keyboardType="emailAddress"/>
+                                    </textField>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="BDJ-yE-zH4">
+                                        <rect key="frame" x="0.0" y="230" width="353" height="28"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Socio activo" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="LtM-SD-C4d">
+                                                <rect key="frame" x="0.0" y="4" width="280" height="20.333333333333332"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="5JN-vw-IZH">
+                                                <rect key="frame" x="292" y="0.0" width="63" height="28"/>
+                                            </switch>
+                                        </subviews>
+                                    </stackView>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zOi-0W-CXs">
+                                        <rect key="frame" x="0.0" y="270" width="353" height="34.333333333333314"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="Guardar"/>
+                                        <connections>
+                                            <action selector="guardarTapped:" destination="cUb-yN-4NX" eventType="touchUpInside" id="RYv-pe-BNs"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="wzd-tA-vAw"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="luT-L4-69i" firstAttribute="top" secondItem="wzd-tA-vAw" secondAttribute="top" constant="20" id="7Ai-fA-coJ"/>
+                            <constraint firstItem="wzd-tA-vAw" firstAttribute="trailing" secondItem="luT-L4-69i" secondAttribute="trailing" constant="20" id="9vK-kB-4gG"/>
+                            <constraint firstItem="luT-L4-69i" firstAttribute="leading" secondItem="wzd-tA-vAw" secondAttribute="leading" constant="20" id="vUc-JD-Yo4"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Socio" id="pS0-E1-283"/>
+                    <connections>
+                        <outlet property="activoSwitch" destination="5JN-vw-IZH" id="M4J-Mm-jcI"/>
+                        <outlet property="apellidosField" destination="K0B-SM-y4W" id="cwN-Fa-Nss"/>
+                        <outlet property="dniField" destination="9SN-9d-9qQ" id="PWT-ks-ox9"/>
+                        <outlet property="emailField" destination="igd-wv-liu" id="KbX-1R-dpT"/>
+                        <outlet property="nombresField" destination="4qs-f4-82P" id="8Ts-Yr-jAq"/>
+                        <outlet property="telefonoField" destination="AaG-dh-a07" id="NxM-HV-VVk"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="DGk-Mw-Tf3" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1365" y="67"/>
+        </scene>
+        <!--Detalle del socio-->
+        <scene sceneID="0hk-v3-bNe">
+            <objects>
+                <viewController storyboardIdentifier="SocioDetalleVC" id="dD6-Rc-qGb" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="zKZ-Tw-qDv">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" fixedFrame="YES" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="aNK-QS-XWT">
+                                <rect key="frame" x="16" y="172" width="41.333333333333336" height="20.333333333333343"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </stackView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Nombre del socio" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ex0-9x-X62">
+                                <rect key="frame" x="127" y="193" width="139" height="37"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="DNI:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oMJ-ib-cTT">
+                                <rect key="frame" x="34" y="241" width="33" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Plan:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zZE-LK-0e5">
+                                <rect key="frame" x="34" y="270" width="38" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Vence el:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qdM-Ee-5Qa">
+                                <rect key="frame" x="34" y="299" width="70" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Estado:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="QSe-02-o8H">
+                                <rect key="frame" x="34" y="328" width="58" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="eaI-Vt-TWc">
+                                <rect key="frame" x="93" y="390" width="206" height="175"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Carnet QR del socio" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="7ds-Nb-kg8">
+                                <rect key="frame" x="120" y="601" width="152" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="UNe-eo-cGn">
+                                <rect key="frame" x="108" y="698" width="178" height="45"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Renovar suscripcion"/>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="ZIc-uU-4uB"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <navigationItem key="navigationItem" title="Detalle del socio" id="KS3-wE-NM1">
+                        <barButtonItem key="rightBarButtonItem" title="Editar" id="v2u-Ih-aaw">
+                            <connections>
+                                <segue destination="cUb-yN-4NX" kind="show" id="YZR-Z9-2B7"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="smA-XV-2sG" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2122.9007633587785" y="67.605633802816911"/>
+        </scene>
+        <!--Check-in-->
+        <scene sceneID="GNN-to-ihp">
+            <objects>
+                <viewController storyboardIdentifier="CheckInVC" title="Check-in" id="Cq9-SY-CiI" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="Lf3-hO-tB7">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" fixedFrame="YES" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="eUi-3d-7Xz">
+                                <rect key="frame" x="63" y="101" width="32" height="34"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </stackView>
+                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="DNI del socio" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="AaT-Ej-L7Y">
+                                <rect key="frame" x="63" y="172" width="114" height="34"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits" keyboardType="numberPad"/>
+                            </textField>
+                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="kYD-XP-o3J">
+                                <rect key="frame" x="129" y="233" width="135" height="35"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Verificar"/>
+                            </button>
+                            <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="YnR-7z-eNn">
+                                <rect key="frame" x="63" y="330" width="268" height="254"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Vencimiento" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="s7n-V8-4l7">
+                                        <rect key="frame" x="89" y="100" width="94" height="21"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Sin verificar" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ODP-xe-auv">
+                                        <rect key="frame" x="89" y="14" width="90" height="21"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <stackView opaque="NO" contentMode="scaleToFill" fixedFrame="YES" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="K0P-Bn-bMf">
+                                        <rect key="frame" x="114" y="36" width="41.333333333333371" height="40.666666666666657"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                    </stackView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Plan" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Rhh-BN-Ayh">
+                                        <rect key="frame" x="114" y="71" width="33" height="21"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Nombre del socio" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="L54-ir-bwf">
+                                        <rect key="frame" x="68" y="43" width="133.66666666666666" height="20.333333333333332"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Mensaje" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zlV-94-WuJ">
+                                        <rect key="frame" x="102" y="141" width="64" height="21"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemGray6Color"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                        <integer key="value" value="12"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="uKb-zu-fAD"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="EpG-bk-jIs"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Adf-wi-Hvq" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2913.740458015267" y="67.605633802816911"/>
+        </scene>
+    </scenes>
+    <inferredMetricsTieBreakers>
+        <segue reference="urk-fL-u5c"/>
+    </inferredMetricsTieBreakers>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemGray6Color">
+            <color red="0.94901960780000005" green="0.94901960780000005" blue="0.96862745100000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
 </document>
