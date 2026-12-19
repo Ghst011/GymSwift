@@ -11,7 +11,7 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		B762B63130CB8574006D6BCE /* Exceptions for "ProyectoFinalGym" folder in "ProyectoFinalGym" target */ = {
+		B7A5AB1B30D60B7D00637630 /* Exceptions for "ProyectoFinalGym" folder in "ProyectoFinalGym" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -24,7 +24,7 @@
 		B762B61E30CB8573006D6BCE /* ProyectoFinalGym */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				B762B63130CB8574006D6BCE /* Exceptions for "ProyectoFinalGym" folder in "ProyectoFinalGym" target */,
+				B7A5AB1B30D60B7D00637630 /* Exceptions for "ProyectoFinalGym" folder in "ProyectoFinalGym" target */,
 			);
 			path = ProyectoFinalGym;
 			sourceTree = "<group>";
