@@ -9,6 +9,14 @@ enum Formato {
         return f
     }()
 
+    static let fechaHora: DateFormatter = {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "es_PE")
+        f.dateStyle = .medium
+        f.timeStyle = .short
+        return f
+    }()
+
     static func moneda(_ valor: Double) -> String {
         String(format: "S/ %.2f", valor)
     }
@@ -52,6 +60,21 @@ extension UIViewController {
 
     @objc func cerrarTeclado() {
         view.endEditing(true)
+    }
+
+    /// Pregunta y, si se confirma, vuelve al Login reemplazando toda la jerarquía (no se puede volver atrás).
+    func cerrarSesion() {
+        let alerta = UIAlertController(title: "Cerrar sesión", message: "¿Seguro que quieres salir?",
+                                       preferredStyle: .alert)
+        alerta.addAction(UIAlertAction(title: "Cancelar", style: .cancel))
+        alerta.addAction(UIAlertAction(title: "Cerrar sesión", style: .destructive) { [weak self] _ in
+            guard let window = self?.view.window,
+                  let login = UIStoryboard(name: "Login", bundle: nil).instantiateInitialViewController() else { return }
+            UIView.transition(with: window, duration: 0.3, options: .transitionCrossDissolve) {
+                window.rootViewController = login
+            }
+        })
+        present(alerta, animated: true)
     }
 }
 

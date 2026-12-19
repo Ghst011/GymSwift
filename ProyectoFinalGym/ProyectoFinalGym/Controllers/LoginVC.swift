@@ -34,11 +34,6 @@ class LoginVC: UIViewController, UITextFieldDelegate {
         irAlPanelPrincipal()
     }
 
-    /// Se conecta en el Avance 3.
-    @IBAction func faceIDTapped(_ sender: Any) {
-        mostrarAlerta("Face ID", "El acceso con Face ID se conecta en el Avance 3.")
-    }
-
     private func irAlPanelPrincipal() {
         let storyboard = UIStoryboard(name: "Main", bundle: nil)
         let tabBar = storyboard.instantiateViewController(withIdentifier: "MainTabBar")

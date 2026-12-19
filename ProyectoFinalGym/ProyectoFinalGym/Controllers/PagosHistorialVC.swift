@@ -1,6 +1,6 @@
 import UIKit
 
-/// Raíz de la pestaña "Pagos". El botón "Resumen" lleva al Dashboard.
+/// Raíz de la pestaña "Pagos". "Resumen" lleva al Dashboard y "Cerrar sesión" vuelve al Login.
 class PagosHistorialVC: UITableViewController {
 
     private var pagos: [Pago] = []
@@ -10,6 +10,10 @@ class PagosHistorialVC: UITableViewController {
         pagos = DataStore.fetch(Pago.self, sort: [NSSortDescriptor(key: "fecha", ascending: false)])
         tableView.reloadData()
         tableView.mostrarVacio(pagos.isEmpty, mensaje: "Aún no hay pagos registrados.")
+    }
+
+    @IBAction func cerrarSesionTapped(_ sender: Any) {
+        cerrarSesion()
     }
 
     override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {

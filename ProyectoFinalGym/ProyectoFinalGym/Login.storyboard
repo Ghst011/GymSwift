@@ -54,15 +54,7 @@
                       <action selector="ingresarTapped:" destination="iE3-mj-CiE" eventType="touchUpInside" id="qVP-kh-Onr"/>
                     </connections>
                   </button>
-                  <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="E2L-PQ-sU9">
-                    <rect key="frame" x="0" y="0" width="200" height="34"/>
-                    <state key="normal" title="Button"/>
-                    <buttonConfiguration key="configuration" style="plain" title="Ingresar con Face ID"/>
-                    <connections>
-                      <action selector="faceIDTapped:" destination="iE3-mj-CiE" eventType="touchUpInside" id="QyJ-U5-H3l"/>
-                    </connections>
-                  </button>
-                </subviews>
+                  </subviews>
               </stackView>
             </subviews>
             <viewLayoutGuide key="safeArea" id="wWP-Nt-PyL"/>

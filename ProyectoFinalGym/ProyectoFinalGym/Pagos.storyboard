@@ -64,7 +64,7 @@
                         </connections>
                     </tableView>
                     <navigationItem key="navigationItem" title="Pagos" id="qgH-k1-jIs">
-                        <barButtonItem key="rightBarButtonItem" title="Resumen" id="8VW-U8-iAP">
+                        <barButtonItem key="leftBarButtonItem" title="Cerrar sesión" id="ajq-U7-uNF"><connections><action selector="cerrarSesionTapped:" destination="6W4-Sa-iRp" id="suB-bo-rzC"/></connections></barButtonItem><barButtonItem key="rightBarButtonItem" title="Resumen" id="8VW-U8-iAP">
                             <connections>
                                 <segue destination="yVz-GP-J21" kind="show" identifier="showDashboard" id="7L0-L6-0uA"/>
                             </connections>
@@ -158,7 +158,7 @@
         <!--Table View Controller-->
         <scene sceneID="WJq-pX-3Ql">
             <objects>
-                <tableViewController storyboardIdentifier="AsistenciasVC" id="Mkg-b5-Uxq" sceneMemberID="viewController">
+                <tableViewController storyboardIdentifier="AsistenciasVC" id="Mkg-b5-Uxq" sceneMemberID="viewController" customClass="AsistenciasVC" customModule="ProyectoFinalGym" customModuleProvider="target" title="Asistencias">
                     <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="AcX-JA-SIA">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -194,7 +194,7 @@
                             <outlet property="delegate" destination="Mkg-b5-Uxq" id="kUf-3g-Nkk"/>
                         </connections>
                     </tableView>
-                    <navigationItem key="navigationItem" id="V2y-6w-3xZ"/>
+                    <navigationItem key="navigationItem" id="V2y-6w-3xZ" title="Asistencias"/>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="x3e-uK-Hy2" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -418,7 +418,7 @@
                         <outlet property="ingresosLabel" destination="OGm-NO-hbI" id="xbt-iq-yDA"/>
                         <outlet property="porVencerLabel" destination="f7J-xH-1fk" id="qWC-7x-h7J"/>
                         <outlet property="vencidosLabel" destination="aQF-i7-5DP" id="xSH-BL-zKF"/>
-                    </connections>
+                    <outlet property="asistenciasLabel" destination="xyw-HR-RW5" id="OWD-up-E2U"/></connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="jsX-Ui-5Cp" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>

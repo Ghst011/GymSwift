@@ -36,13 +36,15 @@ enum DataStore {
         AuthService.crearAdministradorPorDefectoSiHaceFalta()
 
         if fetch(Plan.self).isEmpty {
-            let planes: [(String, Double, Int32)] = [
-                ("Mensual", 80, 30),
-                ("Trimestral", 210, 90),
-                ("Anual", 750, 365)
+            // IDs fijos: si otro equipo también crea estos planes, en la nube son los mismos y no se duplican.
+            let planes: [(String, String, Double, Int32)] = [
+                ("00000000-0000-0000-0000-00000000A001", "Mensual", 80, 30),
+                ("00000000-0000-0000-0000-00000000A002", "Trimestral", 210, 90),
+                ("00000000-0000-0000-0000-00000000A003", "Anual", 750, 365)
             ]
-            for (nombre, precio, dias) in planes {
+            for (id, nombre, precio, dias) in planes {
                 let plan = Plan(context: context)
+                plan.id = UUID(uuidString: id) ?? UUID()
                 plan.nombre = nombre
                 plan.precio = precio
                 plan.duracionDias = dias

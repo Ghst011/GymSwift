@@ -16,6 +16,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Datos iniciales: administrador por defecto y planes de ejemplo (solo la primera vez).
         DataStore.sembrarDatosIniciales()
+        AvisosService.shared.iniciar()
+        // Sincronización con Firebase (API REST de Firestore). Se desactiva sola si falta GoogleService-Info.plist.
+        SyncService.shared.iniciar()
         return true
     }
 

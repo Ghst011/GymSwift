@@ -180,7 +180,7 @@
         <!--Detalle del socio-->
         <scene sceneID="0hk-v3-bNe">
             <objects>
-                <viewController storyboardIdentifier="SocioDetalleVC" id="dD6-Rc-qGb" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="SocioDetalleVC" id="dD6-Rc-qGb" sceneMemberID="viewController" customClass="SocioDetalleVC" customModule="ProyectoFinalGym" customModuleProvider="target">
                     <view key="view" contentMode="scaleToFill" id="zKZ-Tw-qDv">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -240,7 +240,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="filled" title="Renovar suscripcion"/>
-                            </button>
+                            <connections><segue destination="knl-Kw-DJO" kind="show" identifier="showRenovar" id="eJl-x8-hzi"/></connections></button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="ZIc-uU-4uB"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -248,11 +248,11 @@
                     <navigationItem key="navigationItem" title="Detalle del socio" id="KS3-wE-NM1">
                         <barButtonItem key="rightBarButtonItem" title="Editar" id="v2u-Ih-aaw">
                             <connections>
-                                <segue destination="cUb-yN-4NX" kind="show" id="YZR-Z9-2B7"/>
+                                <segue destination="cUb-yN-4NX" kind="show" id="YZR-Z9-2B7" identifier="showSocioForm"/>
                             </connections>
                         </barButtonItem>
                     </navigationItem>
-                </viewController>
+                <connections><outlet property="nombreLabel" destination="ex0-9x-X62" id="n0c-jo-One"/><outlet property="dniLabel" destination="oMJ-ib-cTT" id="jgo-jF-na4"/><outlet property="planLabel" destination="zZE-LK-0e5" id="PUy-3o-tK2"/><outlet property="venceLabel" destination="qdM-Ee-5Qa" id="4Z6-Ut-wHM"/><outlet property="estadoLabel" destination="QSe-02-o8H" id="3CE-H6-H2Q"/><outlet property="qrImageView" destination="eaI-Vt-TWc" id="jRm-O3-gVC"/></connections></viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="smA-XV-2sG" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="2122.9007633587785" y="67.605633802816911"/>
@@ -260,7 +260,7 @@
         <!--Check-in-->
         <scene sceneID="GNN-to-ihp">
             <objects>
-                <viewController storyboardIdentifier="CheckInVC" title="Check-in" id="Cq9-SY-CiI" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="CheckInVC" title="Check-in" id="Cq9-SY-CiI" sceneMemberID="viewController" customClass="CheckInVC" customModule="ProyectoFinalGym" customModuleProvider="target">
                     <view key="view" contentMode="scaleToFill" id="Lf3-hO-tB7">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -280,7 +280,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="filled" title="Verificar"/>
-                            </button>
+                            <connections><action selector="verificarTapped:" destination="Cq9-SY-CiI" eventType="touchUpInside" id="i59-aY-WKQ"/></connections></button>
                             <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="YnR-7z-eNn">
                                 <rect key="frame" x="63" y="330" width="268" height="254"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
@@ -337,12 +337,12 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
                     <navigationItem key="navigationItem" id="EpG-bk-jIs"/>
-                </viewController>
+                <connections><outlet property="dniField" destination="AaT-Ej-L7Y" id="Prz-Bi-ZqY"/><outlet property="resultadoView" destination="YnR-7z-eNn" id="5ak-wr-MLo"/><outlet property="estadoLabel" destination="ODP-xe-auv" id="Y6h-Er-FYW"/><outlet property="nombreLabel" destination="L54-ir-bwf" id="spN-sa-BJE"/><outlet property="planLabel" destination="Rhh-BN-Ayh" id="dyb-eU-0yW"/><outlet property="vencimientoLabel" destination="s7n-V8-4l7" id="BUR-rO-OvB"/><outlet property="mensajeLabel" destination="zlV-94-WuJ" id="XBk-oh-YkX"/></connections></viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Adf-wi-Hvq" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="2913.740458015267" y="67.605633802816911"/>
         </scene>
-    </scenes>
+    <scene sceneID="7Gz-xr-Vok"><objects><viewControllerPlaceholder storyboardName="Planes" referencedIdentifier="SuscripcionFormVC" id="knl-Kw-DJO" sceneMemberID="viewController"/><placeholder placeholderIdentifier="IBFirstResponder" id="7r0-hc-9LI" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/></objects><point key="canvasLocation" x="2300" y="1200"/></scene></scenes>
     <inferredMetricsTieBreakers>
         <segue reference="urk-fL-u5c"/>
     </inferredMetricsTieBreakers>

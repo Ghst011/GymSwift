@@ -11,6 +11,7 @@ class Socio: NSManagedObject {
     @NSManaged var activo: Bool
     @NSManaged var fechaRegistro: Date
     @NSManaged var suscripciones: NSSet?
+    @NSManaged var asistencias: NSSet?
 
     override func awakeFromInsert() {
         super.awakeFromInsert()
@@ -22,5 +23,10 @@ class Socio: NSManagedObject {
 
     var listaSuscripciones: [Suscripcion] {
         (suscripciones?.allObjects as? [Suscripcion]) ?? []
+    }
+
+    /// La suscripción con el vencimiento más lejano (la vigente o la última que tuvo).
+    var ultimaSuscripcion: Suscripcion? {
+        listaSuscripciones.max { $0.fechaVencimiento < $1.fechaVencimiento }
     }
 }

@@ -13,6 +13,9 @@ class SuscripcionFormVC: UIViewController, UIPickerViewDataSource, UIPickerViewD
     /// nil = suscripción nueva; con valor = edición.
     var suscripcion: Suscripcion?
 
+    /// Socio ya elegido cuando se llega desde "Renovar suscripción" en el detalle del socio.
+    var socioInicial: Socio?
+
     private var socios: [Socio] = []
     private var planes: [Plan] = []
     private var socioSeleccionado: Socio?
@@ -45,6 +48,28 @@ class SuscripcionFormVC: UIViewController, UIPickerViewDataSource, UIPickerViewD
             }
             if let plan = s.plan, let fila = planes.firstIndex(of: plan) {
                 planPicker.selectRow(fila, inComponent: 0, animated: false)
+            }
+        }
+        if suscripcion == nil, let socio = socioInicial {
+            navigationItem.title = "Renovar suscripción"
+            if !socios.contains(socio) { socios.append(socio) }
+            socioSeleccionado = socio
+            socioField.text = socio.nombreCompleto
+            if let fila = socios.firstIndex(of: socio) {
+                socioPicker.selectRow(fila, inComponent: 0, animated: false)
+            }
+            if let ultima = socio.ultimaSuscripcion {
+                // Se sugiere el mismo plan y que la renovación empiece cuando vence la actual.
+                if let plan = ultima.plan {
+                    planSeleccionado = plan
+                    planField.text = plan.resumen
+                    if let fila = planes.firstIndex(of: plan) {
+                        planPicker.selectRow(fila, inComponent: 0, animated: false)
+                    }
+                }
+                if ultima.fechaVencimiento > Date() {
+                    fechaInicioPicker.date = ultima.fechaVencimiento
+                }
             }
         }
         actualizarResumen()

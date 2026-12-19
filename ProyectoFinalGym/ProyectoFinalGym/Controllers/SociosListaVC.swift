@@ -26,10 +26,11 @@ class SociosListaVC: UITableViewController, UISearchBarDelegate {
                                                               : "Sin resultados.")
     }
 
-    // MARK: - Check-in (Avance 3)
+    // MARK: - Check-in
 
+    /// El segue `showCheckIn` está dibujado en el storyboard como segue manual.
     @IBAction func checkInTapped(_ sender: Any) {
-        mostrarAlerta("Check-in", "La pantalla de check-in se conecta en el Avance 3.")
+        performSegue(withIdentifier: "showCheckIn", sender: self)
     }
 
     // MARK: - Tabla
@@ -51,7 +52,7 @@ class SociosListaVC: UITableViewController, UISearchBarDelegate {
                             forRowAt indexPath: IndexPath) {
         guard editingStyle == .delete else { return }
         let socio = socios[indexPath.row]
-        confirmarEliminacion("Se eliminará a \(socio.nombreCompleto) junto con sus suscripciones y pagos.") { [weak self] in
+        confirmarEliminacion("Se eliminará a \(socio.nombreCompleto) junto con sus suscripciones, pagos y asistencias.") { [weak self] in
             DataStore.context.delete(socio)
             do {
                 try DataStore.save()
@@ -62,13 +63,22 @@ class SociosListaVC: UITableViewController, UISearchBarDelegate {
         }
     }
 
-    // MARK: - Segue
+    // MARK: - Segues
+
+    private func socioSeleccionado(desde sender: Any?) -> Socio? {
+        guard let celda = sender as? UITableViewCell, let indexPath = tableView.indexPath(for: celda) else { return nil }
+        return socios[indexPath.row]
+    }
 
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        guard segue.identifier == "showSocioForm",
-              let destino = segue.destination as? SocioFormVC else { return }
-        if let celda = sender as? UITableViewCell, let indexPath = tableView.indexPath(for: celda) {
-            destino.socio = socios[indexPath.row]
+        switch segue.identifier {
+        case "showSocioDetalle":
+            (segue.destination as? SocioDetalleVC)?.socio = socioSeleccionado(desde: sender)
+        case "showSocioForm":
+            // Desde el botón + el sender no es una celda: socio nuevo.
+            (segue.destination as? SocioFormVC)?.socio = socioSeleccionado(desde: sender)
+        default:
+            break
         }
     }
 

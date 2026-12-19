@@ -25,6 +25,13 @@ class Suscripcion: NSManagedObject {
 
     var estado: EstadoSuscripcion { Suscripcion.estado(paraVencimiento: fechaVencimiento) }
 
+    /// Días que faltan para vencer (0 = vence hoy, negativo = ya venció).
+    var diasRestantes: Int {
+        let cal = Calendar.current
+        return cal.dateComponents([.day], from: cal.startOfDay(for: Date()),
+                                  to: cal.startOfDay(for: fechaVencimiento)).day ?? 0
+    }
+
     /// Vigente, por vencer (faltan 7 días o menos) o vencida.
     static func estado(paraVencimiento vencimiento: Date) -> EstadoSuscripcion {
         let cal = Calendar.current
@@ -37,5 +44,17 @@ class Suscripcion: NSManagedObject {
 
     static func calcularVencimiento(inicio: Date, duracionDias: Int) -> Date {
         Calendar.current.date(byAdding: .day, value: duracionDias, to: inicio) ?? inicio
+    }
+
+    /// Una sola suscripción por socio: la de vencimiento más lejano.
+    /// Así una renovación no cuenta dos veces (dashboard, avisos).
+    static func ultimasPorSocio() -> [Suscripcion] {
+        var ultima: [NSManagedObjectID: Suscripcion] = [:]
+        for s in DataStore.fetch(Suscripcion.self) {
+            guard let socio = s.socio else { continue }
+            if let actual = ultima[socio.objectID], actual.fechaVencimiento >= s.fechaVencimiento { continue }
+            ultima[socio.objectID] = s
+        }
+        return Array(ultima.values)
     }
 }
